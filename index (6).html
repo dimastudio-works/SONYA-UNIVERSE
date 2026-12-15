@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b20">
+<title>SONYA · The Universe of Us</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#080a1b;--panel:rgba(20,24,55,.72);--purple:#a78bfa;--pink:#f0abfc;--silver:#e8e8f5;--muted:#a8aac7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#252052 0%,#10132e 38%,var(--bg) 75%);color:var(--silver);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes glow{50%{box-shadow:0 0 42px #9b72ff88,0 0 90px #6d55d855}}
+button{font:inherit;cursor:pointer;border:0;color:white}.wrap{width:min(1080px,92%);margin:auto}.screen{min-height:100svh;display:grid;place-items:center;padding:70px 0}.hero{text-align:center;position:relative}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.7rem;color:#c4b5fd}.orb{width:170px;height:170px;border-radius:50%;margin:0 auto 34px;background:radial-gradient(circle at 35% 30%,#f5d0fe,#a78bfa 22%,#5141a4 48%,#151638 72%);box-shadow:0 0 55px #9b72ff88,0 0 120px #6d55d855;animation:float 5s ease-in-out infinite,glow 4s ease-in-out infinite;position:relative}.orb:after{content:"";position:absolute;inset:-17px;border:1px solid #c4b5fd77;border-radius:50%;transform:rotate(-22deg) scaleY(.35)}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif}h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:1.02;margin:15px 0;background:linear-gradient(110deg,#fff,#c4b5fd 48%,#f0abfc);color:transparent;background-clip:text}h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 14px}.lead{color:#c6c6df;max-width:620px;margin:18px auto 30px;line-height:1.8}.btn{padding:14px 23px;border-radius:999px;background:linear-gradient(110deg,#7956d9,#b06bd9);box-shadow:0 8px 30px #8b5cf655;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.btn.ghost{background:#ffffff0b;border:1px solid #b8a5ff66;box-shadow:none}.small{font-size:.82rem;color:var(--muted)}
+nav{position:sticky;top:10px;z-index:5;width:min(1000px,94%);margin:10px auto 0;padding:10px 14px;border:1px solid #aaa1ed33;background:#0c1025d9;backdrop-filter:blur(18px);border-radius:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav button{background:transparent;color:#c8c6e3;padding:8px 11px;border-radius:10px;font-size:.8rem}nav button:hover,nav button.active{background:#a78bfa24;color:white}
+.hidden{display:none!important}.section{padding:90px 0}.center{text-align:center}.sub{color:var(--muted);line-height:1.8;max-width:680px;margin:0 auto 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid #b5a5ff2b;border-radius:22px;padding:24px;backdrop-filter:blur(12px);box-shadow:0 18px 60px #0002}.card h3{margin:10px 0 8px}.card p{color:#bfc0dc;line-height:1.7;font-size:.92rem}.icon{font-size:1.8rem}.letter{max-width:720px;margin:auto;cursor:pointer;text-align:center}.envelope{height:180px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#44377d,#211e4d);border:1px solid #c4b5fd77;font-size:3rem;box-shadow:0 15px 55px #0005;transition:.3s}.envelope:hover{transform:translateY(-5px)}.letter-content{margin-top:22px;text-align:left;line-height:1.95;color:#e4e2f7;white-space:pre-line}.stars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:620px;margin:30px auto}.wish{min-height:100px;border:1px solid #bda8ff55;border-radius:18px;background:#ffffff09;color:#f6eaff;font-size:2rem;transition:.2s}.wish:hover{background:#a78bfa30;transform:scale(1.04)}.message{min-height:32px;color:#e9c7ff;font-weight:700;margin-top:15px}
+.timeline{max-width:720px;margin:auto;display:grid;gap:14px}.moment{display:flex;gap:18px;align-items:flex-start}.dot{width:13px;height:13px;flex:none;margin-top:8px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 18px #c4b5fd}.moment .card{flex:1}
+.gamebox{max-width:650px;margin:auto;text-align:center}.gamefield{height:270px;position:relative;border-radius:22px;border:1px solid #b5a5ff55;background:radial-gradient(circle at center,#30245e,#10132d 70%);overflow:hidden;margin:22px 0}.collect{position:absolute;font-size:26px;background:none;animation:float 2s infinite}.progress{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#f0abfc);transition:.3s}
+.final-orb{font-size:4rem;animation:float 4s infinite}.footer{text-align:center;padding:40px 0 60px;color:#777b9d;font-size:.75rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stars-grid{grid-template-columns:repeat(3,1fr)}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.section{padding:65px 0}.orb{width:135px;height:135px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<header id="welcome" class="screen">
+ <div class="wrap hero">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="eyebrow">A little universe made for you</div>
+  <h1>SONYA</h1>
+  <div class="serif" style="font-size:clamp(1.2rem,4vw,2rem);color:#d9c9ff">The Universe of Us</div>
+  <p class="lead">Є місця, які знаходять не на карті. Їх знаходять у теплих словах, маленьких моментах і щирих усмішках. Цей маленький всесвіт створений спеціально для тебе.</p>
+  <button class="btn" onclick="enterUniverse()">Відкрити мій всесвіт ✦</button>
+  <p class="small" style="margin-top:20px">Невеликий сюрприз від Діми 💜</p>
+ </div>
+</header>
+<div id="universe" class="hidden">
+<nav aria-label="Навігація">
+ <button class="active" onclick="go('home',this)">Головна</button><button onclick="go('letter',this)">Лист 💌</button><button onclick="go('moments',this)">Моменти</button><button onclick="go('stars-section',this)">Зірки ✨</button><button onclick="go('game',this)">Гра 🪐</button><button onclick="go('final',this)">Фінал 💜</button>
+</nav>
+<main>
+<section id="home" class="section center"><div class="wrap">
+ <div class="eyebrow">Welcome to your universe</div><h2>Привіт, Соню ✨</h2>
+ <p class="sub">Тут немає складних правил. Просто досліджуй, відкривай маленькі сюрпризи та пам'ятай: хтось витратив час, щоб створити для тебе щось особливе.</p>
+ <div class="grid">
+  <article class="card"><div class="icon">💌</div><h3>Лист для тебе</h3><p>Кілька слів, які хочеться залишити тут.</p><button class="btn ghost" onclick="go('letter')">Відкрити</button></article>
+  <article class="card"><div class="icon">⭐</div><h3>Сузір'я компліментів</h3><p>Натискай на зірочки, щоб знайти теплі слова.</p><button class="btn ghost" onclick="go('stars-section')">Дослідити</button></article>
+  <article class="card"><div class="icon">🪐</div><h3>Маленька пригода</h3><p>Збери зірочки у своєму космосі.</p><button class="btn ghost" onclick="go('game')">Грати</button></article>
+ </div>
+</div></section>
+<section id="letter" class="section"><div class="wrap center">
+ <div class="eyebrow">A message from Dima</div><h2>Лист для тебе</h2><p class="sub">Тут заховані слова, які можна відкрити одним натисканням.</p>
+ <div class="letter" onclick="openLetter()"><div class="envelope" id="envelope">💌<div class="small" style="font-size:.8rem;margin-top:-35px">Натисни, щоб відкрити</div></div>
+ <div id="letterText" class="card letter-content hidden">Соню! 💜
+
+Я хотів зробити для тебе щось незвичайне, тому створив цілий маленький всесвіт. У ньому є зірки, секрети й кілька слів, які я хочу тобі сказати.
+
+Мені дуже приємно, що ти є в моєму житті. Мені подобається спілкуватися з тобою, дізнаватися, як минув твій день, і знаходити приводи для усмішки.
+
+Я не знаю, що буде далі, і не хочу нічого квапити. Просто хочу, щоб ти знала: ти для мене особлива людина. Нехай у тебе буде якомога більше щасливих моментів, спокійних днів і причин усміхатися.
+
+Дякую, що ти є. 
+
+Твій Діма 💜</div></div>
+</div></section>
+<section id="moments" class="section"><div class="wrap center">
+ <div class="eyebrow">Little things matter</div><h2>Маленькі моменти</h2><p class="sub">Деякі спогади ще попереду. А цей розділ можна доповнювати вашими справжніми моментами.</p>
+ <div class="timeline">
+  <div class="moment"><span class="dot"></span><div class="card"><h3>🌱 Початок знайомства</h3><p>Іноді найцікавіші історії починаються зовсім звичайно.</p></div></div>
+  <div class="moment"><span class="dot"></span><div class="card"><h3>💬 Розмови</h3><p>Повідомлення, жарти й маленькі новини, якими хочеться ділитися.</p></div></div>
+  <div class="moment"><span class="dot"></span><div class="card"><h3>✨ Те, що ще попереду</h3><p>Нові прогулянки, враження та моменти, які ви створите самі.</p></div></div>
+ </div>
+ <p class="small" style="margin-top:20px">Ці картки можна змінити на ваші реальні спогади.</p>
+</div></section>
+<section id="stars-section" class="section center"><div class="wrap">
+ <div class="eyebrow">A constellation of kind words</div><h2>Сузір'я компліментів</h2><p class="sub">Кожна зірка ховає одне маленьке нагадування про те, яка ти чудова.</p>
+ <div class="stars-grid" id="compliments"></div><div class="message" id="complimentText" aria-live="polite">Обери зірочку ✨</div>
+</div></section>
+<section id="game" class="section"><div class="wrap gamebox">
+ <div class="eyebrow">A tiny cosmic quest</div><h2>Збери зірочки 🪐</h2><p class="sub">Натискай на зірки, що з'являються у полі. Збери п'ять, щоб відкрити маленьке послання.</p>
+ <div class="gamefield" id="gamefield"><div style="position:absolute;inset:0;display:grid;place-items:center;color:#aaa4d1" id="gameHint">Натисни «Почати пригоду»</div></div>
+ <div class="progress"><span id="bar"></span></div><div id="score" class="small">Зібрано: 0 / 5</div><button class="btn" onclick="startGame()" id="startGame" style="margin-top:18px">Почати пригоду ✦</button><div class="message" id="gameMessage" aria-live="polite"></div>
+</div></section>
+<section id="final" class="section center"><div class="wrap">
+ <div class="final-orb">💜</div><div class="eyebrow">One last little thing</div><h2>І наостанок...</h2><p class="sub" style="font-size:1.08rem">Соню, нехай цей маленький всесвіт нагадає тобі, що ти заслуговуєш на доброту, турботу й безліч щасливих моментів. Дякую, що ти саме така, яка є.</p>
+ <div class="serif" style="font-size:1.6rem;color:#e9c8ff">Ти — особлива. Не забувай про це. ✨</div>
+ <p class="small" style="margin-top:28px">Створено з теплом · DIMA STUDIO</p><button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="margin-top:22px">На початок ↗</button>
+</div></section>
+</main>
+<footer class="footer">A tiny universe, made with care · DIMA STUDIO</footer>
+</div>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<100;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=.2+Math.random()*.7;starField.appendChild(s)}
+function enterUniverse(){document.getElementById('welcome').classList.add('hidden');document.getElementById('universe').classList.remove('hidden');window.scrollTo(0,0)}
+function go(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function openLetter(){document.getElementById('envelope').classList.add('hidden');document.getElementById('letterText').classList.remove('hidden')}
+const compliments=['Твоя усмішка може зробити день світлішим ☀️','У тобі є щось по-справжньому особливе 💜','Ти вмієш бути собою, і це прекрасно ✨','Твоя доброта має значення 🌷','З тобою навіть звичайні розмови стають цікавішими 💫','Ти заслуговуєш на найтепліші слова 🌙','Не забувай пишатися собою ⭐','Світ стає трішки кращим від твоєї присутності 💖'];
+const cg=document.getElementById('compliments');compliments.forEach((t,i)=>{let b=document.createElement('button');b.className='wish';b.textContent='✦';b.setAttribute('aria-label','Відкрити комплімент '+(i+1));b.onclick=()=>{document.getElementById('complimentText').textContent=t;b.textContent='✧'};cg.appendChild(b)});
+let count=0,gameTimer=null;
+function startGame(){clearTimeout(gameTimer);count=0;updateScore();document.getElementById('gameMessage').textContent='';document.getElementById('gameHint').remove();spawnStar()}
+function updateScore(){document.getElementById('score').textContent='Зібрано: '+count+' / 5';document.getElementById('bar').style.width=(count*20)+'%'}
+function spawnStar(){const f=document.getElementById('gamefield');f.querySelectorAll('.collect').forEach(x=>x.remove());if(count>=5){document.getElementById('gameMessage').textContent='Ти зібрала всі зірочки! Нехай у твоєму житті їх буде ще більше. 💜';return}
+let b=document.createElement('button');b.className='collect';b.textContent='⭐';b.style.left=(5+Math.random()*85)+'%';b.style.top=(8+Math.random()*75)+'%';b.setAttribute('aria-label','Зібрати зірку');b.onclick=()=>{count++;updateScore();b.remove();spawnStar()};f.appendChild(b)}
+</script>
+</body></html>
